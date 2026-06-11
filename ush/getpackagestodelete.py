@@ -12,7 +12,7 @@ envir = os.getenv("envir")
 assert envir in ["prod","para","test"], f"ERROR: $envir ({envir}) is not defined to an acceptable value. Quitting..."
 
 HOMEcleanup = os.getenv("HOMEcleanup")
-wlist_ecflow = os.getenv("wlist_ecflow")
+wlist_ecflow = os.getenv("wlist_ecflow").replace('\n',',')
 assert HOMEcleanup, "$HOMEcleanup not defined! Quitting..."
 package_whitelist_file = f"{HOMEcleanup}/parm/package_whitelist_file"
 package_whitelist = collections.defaultdict(list)
@@ -60,24 +60,28 @@ for node in suite.get_all_nodes():
 oldpackagepaths = []
 for ver_var in ALL_VER_VARS.keys():
   packagename = re.sub("_ver$","",ver_var)
-  oldestecfversion = sorted([LooseVersion(vv) for vv in ALL_VER_VARS[ver_var]])[0]
+  allecfversions = sorted([LooseVersion(vv) for vv in ALL_VER_VARS[ver_var]])
+  oldestecfversion = allecfversions[0]
+  if len(sorted([LooseVersion(vv) for vv in ALL_VER_VARS[ver_var]])) != 1:
+    print(f"WARNING: Variable, '{packagename}_ver', defined 2 or more times in /{envir} suite, {allecfversions}, ..... skipping.",file=sys.stderr)
+    continue
   if not oldestecfversion.vstring.startswith("v"):
-    print(f"WARNING: Found an ecFlow variable named '{packagename}_ver' that has invalid value '{oldestecfversion.vstring}' or not defind at suite level. Wrong value means package {packagename} will not be cleaned up!",file=sys.stderr)
+    print(f"WARNING: Found an ecFlow variable named '{packagename}_ver' that has invalid value '{oldestecfversion.vstring}'. ..... skipping.", file=sys.stderr)
     continue
   existingpackagepaths = glob.glob(f"{PACKAGEROOT}/{packagename}.*/")
-  if not existingpackagepaths: print(f"WARNING: variable {ver_var} does not correspond with any existing package in {PACKAGEROOT}",file=sys.stderr)
+  if not existingpackagepaths: print(f"WARNING: Variable, '{ver_var}', does not correspond with any existing package in {PACKAGEROOT}",file=sys.stderr)
   for path in existingpackagepaths:
     thispackageversion = re.sub(f"{PACKAGEROOT}/?{packagename}.([^/]+)/",r"\1",path)
     if not re.match("v\d+\.(\d+\.)*\d+[a-z]*",thispackageversion):
       print(f"WARNING: the package name of path {path} is incorrectly formatted, and will never be cleaned up!",file=sys.stderr)
       continue
-#    if (str(LooseVersion(thispackageversion))<str(oldestecfversion)) and (thispackageversion not in package_whitelist[packagename]):
     if (LooseVersion(str(thispackageversion)) < LooseVersion(str(oldestecfversion))) and (thispackageversion not in package_whitelist[packagename]):
       oldpackagepaths += [path]
+      ## print("%17s if [%9s] > [%9s], then remove [%9s] " % (packagename,oldestecfversion,thispackageversion,thispackageversion),file=sys.stderr)
 
 for package in os.listdir(PACKAGEROOT):
   packagename = re.split(".v[\d\.]+[a-z]?",package)[0]
   if packagename+"_ver" not in ALL_VER_VARS.keys():
-    print(f"WARNING: Package {PACKAGEROOT}/{package} not found in ecFlow. Ignoring.",file=sys.stderr)
+    print(f"WARNING: Package {PACKAGEROOT}/{package} on WCOSS, not on /{envir} suite ('{packagename+'_ver'}?'). ..... skipping.",file=sys.stderr)
 
 for oldpackagepath in oldpackagepaths: print(oldpackagepath)
