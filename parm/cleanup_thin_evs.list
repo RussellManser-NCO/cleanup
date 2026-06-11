@@ -17,6 +17,19 @@ _ENVIR_/evs/_VER_/plots/ 1
 + /aqm/*._PDYm6_/*.tar
 + /aqm/*._PDYm5_/***
 + /aqm/*._PDYm4_/***
++ /global_chem/
++ /global_chem/*._PDYm7_/
++ /global_chem/*._PDYm7_/*.tar
++ /global_chem/*._PDYm6_/
++ /global_chem/*._PDYm6_/*.tar
++ /global_chem/*._PDYm5_/
++ /global_chem/*._PDYm5_/*.tar
++ /global_chem/*._PDYm4_/
++ /global_chem/*._PDYm4_/*.tar
++ /global_chem/*._PDYm3_/
++ /global_chem/*._PDYm3_/*.tar
++ /global_chem/*._PDYm2_/***
++ /global_chem/*._PDYm1_/***
 + /global_det/
 + /global_det/*._PDYm7_/
 + /global_det/*._PDYm7_/*.tar
@@ -44,7 +57,6 @@ _ENVIR_/evs/_VER_/plots/ 1
 + /mesoscale/*._PDYm1_/***
 + /cam/***
 + /global_ens/***
-+ /narre/***
 + /nfcens/***
 + /rtofs/***
 + /subseasonal/***

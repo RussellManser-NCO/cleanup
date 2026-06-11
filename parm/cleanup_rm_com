@@ -27,20 +27,21 @@
 #-----------|----------|----------------------------|--------|-------|------------------------|
 #NET        | SHORTVER |RUN                         |COMROOT |TYPE   | TIME TO KEEP           |
 #-----------|----------|----------------------------|--------|-------|------------------------|
+aigfs       | _VER_     |aigfs                       |ALL     | YMD   | 19days
+aigefs      | _VER_     |aigefs                      |ALL     | YMD   | 20days
 aqm         | _VER_     |ak                          |ALL     | YMD   | 11days
 aqm         | _VER_     |hi                          |ALL     | YMD   | 11days
 aqm         | _VER_     |cs                          |ALL     | YMD   | 11days
 aqm         | _VER_     |aqm                         |ALL     | YMD   | 11days
 aqm         | _VER_     |bcdata                      |ALL     | YM    |457days
-baseline    | _VER_     |baseline                    |ALL     | YMD   |  5days
-baseline    | _VER_     |gefs                        |ALL     | YMD   |  5days
-baseline    | _VER_     |hrrr                        |ALL     | YMD   |  5days
 blend       | _VER_     |blend                       |ALL     | YMD   | 15days
-blend       | _VER_     |nwges/blend                 |ALL     | YMD   | 15days
+blend       | _VER_     |nwges/blend                 |ALL     | YMD   |  4days
 ccpa        | _VER_     |ccpa                        |ALL     | YMD   | 13days
 ccpa        | _VER_     |nwges/ccpa                  |ALL     | YMD   | 13days
 cdas        | _VER_     |cdas                        |ALL     | YMD   |  7days
 cdas2       | _VER_     |cdas2                       |ALL     | YMD   | 10days
+core        | _VER_     |core                        |ALL     | YMD   | 10days
+core        | _VER_     |obsproc                     |ALL     | YMD   | 10days
 cfs_hur     | _VER_     |cfs_hur                     |ALL     | YMD   |365days
 cmc         | _VER_     |cmc                         |ALL     | YMD   |  7days
 cadb        | _VER_     |cadb                        |ALL     | YMD   |  5days
@@ -53,31 +54,29 @@ ens_tracker | _VER_     |fens                        |ALL     | YMD   |  6days
 ens_tracker | _VER_     |gefs                        |ALL     | YMD   |  6days
 ens_tracker | _VER_     |gfs                         |ALL     | YMD   |  6days
 ens_tracker | _VER_     |ukmet                       |ALL     | YMD   |  6days
+ens_tracker | _VER_     |aigfs                       |ALL     | YMD   |  6days
+ens_tracker | _VER_     |aigefs                      |ALL     | YMD   |  6days
+ens_tracker | _VER_     |hgefs                       |ALL     | YMD   |  6days
 epoch       | _VER_     |epoch                       |ALL     | YMD   | 30days
 estofs      | _VER_     |estofs                      |ALL     | YMD   |  6days
 evs         | _VER_     |prep/aqm/atmos              |ALL     | YMD   | 11days
-evs         | _VER_     |prep/cam/ccpa               |ALL     | YMD   | 11days
-evs         | _VER_     |prep/cam/hiresw             |ALL     | YMD   | 11days
-evs         | _VER_     |prep/cam/href               |ALL     | YMD   | 11days
-evs         | _VER_     |prep/cam/hrrr               |ALL     | YMD   | 11days
-evs         | _VER_     |prep/cam/mrms               |ALL     | YMD   | 11days
-evs         | _VER_     |prep/cam/nam                |ALL     | YMD   | 11days
-evs         | _VER_     |prep/cam/spc_lsr            |ALL     | YMD   | 11days
-evs         | _VER_     |prep/cam/spc_otlk           |ALL     | YMD   | 11days
+evs         | _VER_     |prep/cam/atmos              |ALL     | YMD   | 11days
+evs         | _VER_     |prep/global_chem/atmos      |ALL     | YMD   | 20days
 evs         | _VER_     |prep/global_det/atmos       |ALL     | YMD   | 20days
 evs         | _VER_     |prep/global_det/wave        |ALL     | YMD   | 20days
 evs         | _VER_     |prep/global_ens/atmos       |ALL     | YMD   | 20days
 evs         | _VER_     |prep/global_ens/headline    |ALL     | YMD   | 20days
 evs         | _VER_     |prep/global_ens/wave        |ALL     | YMD   | 20days
+evs         | _VER_     |prep/mesoscale/atmos        |ALL     | YMD   | 11days
 evs         | _VER_     |prep/nfcens/wave            |ALL     | YMD   | 14days
-evs         | _VER_     |prep/rtofs/rtofs            |ALL     | YMD   | 14days
+evs         | _VER_     |prep/rtofs/ocean            |ALL     | YMD   | 14days
 evs         | _VER_     |prep/subseasonal/atmos      |ALL     | YMD   | 39days
 evs         | _VER_     |stats/analyses/atmos        |ALL     | YMD   | 36days
 evs         | _VER_     |stats/analyses/rtma         |ALL     | YMD   | 36days
 evs         | _VER_     |stats/analyses/rtma_ru      |ALL     | YMD   | 36days
 evs         | _VER_     |stats/analyses/urma         |ALL     | YMD   | 36days
-evs         | _VER_     |stats/aqm/aqm               |ALL     | YMD   | 36days
-evs         | _VER_     |stats/aqm/atmos             |ALL     | YMD   | 36days
+evs         | _VER_     |stats/aqm/aqm               |ALL     | YMD   | 96days
+evs         | _VER_     |stats/aqm/atmos             |ALL     | YMD   | 96days
 evs         | _VER_     |stats/cam/atmos             |ALL     | YMD   | 96days
 evs         | _VER_     |stats/cam/hireswarw         |ALL     | YMD   | 96days
 evs         | _VER_     |stats/cam/hireswarwmem2     |ALL     | YMD   | 96days
@@ -86,6 +85,8 @@ evs         | _VER_     |stats/cam/href              |ALL     | YMD   | 96days
 evs         | _VER_     |stats/cam/hrrr              |ALL     | YMD   | 96days
 evs         | _VER_     |stats/cam/nam_firewxnest    |ALL     | YMD   | 96days
 evs         | _VER_     |stats/cam/namnest           |ALL     | YMD   | 96days
+evs         | _VER_     |stats/global_chem/atmos     |ALL     | YMD   | 96days
+evs         | _VER_     |stats/global_chem/gefs      |ALL     | YMD   | 96days
 evs         | _VER_     |stats/global_det/atmos      |ALL     | YMD   | 96days
 evs         | _VER_     |stats/global_det/cfs        |ALL     | YMD   | 96days
 evs         | _VER_     |stats/global_det/cmc        |ALL     | YMD   | 96days
@@ -94,11 +95,9 @@ evs         | _VER_     |stats/global_det/dwd        |ALL     | YMD   | 96days
 evs         | _VER_     |stats/global_det/ecmwf      |ALL     | YMD   | 96days
 evs         | _VER_     |stats/global_det/fnmoc      |ALL     | YMD   | 96days
 evs         | _VER_     |stats/global_det/gfs        |ALL     | YMD   | 96days
-evs         | _VER_     |stats/global_det/imd        |ALL     | YMD   | 96days
 evs         | _VER_     |stats/global_det/jma        |ALL     | YMD   | 96days
 evs         | _VER_     |stats/global_det/metfra     |ALL     | YMD   | 96days
 evs         | _VER_     |stats/global_det/ukmet      |ALL     | YMD   | 96days
-evs         | _VER_     |stats/global_det/wafs       |ALL     | YMD   | 96days
 evs         | _VER_     |stats/global_det/wave       |ALL     | YMD   | 96days
 evs         | _VER_     |stats/global_ens/atmos      |ALL     | YMD   | 96days
 evs         | _VER_     |stats/global_ens/cmce       |ALL     | YMD   | 96days
@@ -112,18 +111,10 @@ evs         | _VER_     |stats/mesoscale/atmos       |ALL     | YMD   | 96days
 evs         | _VER_     |stats/mesoscale/nam         |ALL     | YMD   | 96days
 evs         | _VER_     |stats/mesoscale/rap         |ALL     | YMD   | 96days
 evs         | _VER_     |stats/mesoscale/sref        |ALL     | YMD   | 96days
-evs         | _VER_     |stats/narre/atmos           |ALL     | YMD   | 96days
-evs         | _VER_     |stats/narre/narre           |ALL     | YMD   | 96days
 evs         | _VER_     |stats/nfcens/wave           |ALL     | YMD   | 96days
 evs         | _VER_     |stats/nfcens/nfcens         |ALL     | YMD   | 96days
-evs         | _VER_     |stats/rtofs/argo            |ALL     | YMD   | 96days
-evs         | _VER_     |stats/rtofs/aviso           |ALL     | YMD   | 96days
-evs         | _VER_     |stats/rtofs/ghrsst          |ALL     | YMD   | 96days
-evs         | _VER_     |stats/rtofs/ndbc            |ALL     | YMD   | 96days
-evs         | _VER_     |stats/rtofs/osisaf          |ALL     | YMD   | 96days
+evs         | _VER_     |stats/rtofs/ocean           |ALL     | YMD   | 96days
 evs         | _VER_     |stats/rtofs/rtofs           |ALL     | YMD   | 96days
-evs         | _VER_     |stats/rtofs/smap            |ALL     | YMD   | 96days
-evs         | _VER_     |stats/rtofs/smos            |ALL     | YMD   | 96days
 evs         | _VER_     |stats/subseasonal/atmos     |ALL     | YMD   | 96days
 evs         | _VER_     |stats/subseasonal/cfs       |ALL     | YMD   | 96days
 evs         | _VER_     |stats/subseasonal/gefs      |ALL     | YMD   | 96days
@@ -133,19 +124,23 @@ evs         | _VER_     |plots/analyses/atmos        |ALL     | YMD   |  8days
 evs         | _VER_     |plots/aqm/atmos             |ALL     | YMD   |  8days
 evs         | _VER_     |plots/aqm/headline          |ALL     | YMD   |  8days
 evs         | _VER_     |plots/cam/atmos             |ALL     | YMD   |  8days
+evs         | _VER_     |plots/cam/headline          |ALL     | YMD   |  8days
+evs         | _VER_     |plots/global_chem/atmos     |ALL     | YMD   |  8days
+evs         | _VER_     |plots/global_chem/headline  |ALL     | YMD   |  8days
 evs         | _VER_     |plots/global_det/atmos      |ALL     | YMD   |  8days
 evs         | _VER_     |plots/global_det/headline   |ALL     | YMD   |  8days
 evs         | _VER_     |plots/global_det/wave       |ALL     | YMD   |  8days
 evs         | _VER_     |plots/global_ens/atmos      |ALL     | YMD   |  8days
 evs         | _VER_     |plots/global_ens/wave       |ALL     | YMD   |  8days
 evs         | _VER_     |plots/mesoscale/atmos       |ALL     | YMD   |  8days
-evs         | _VER_     |plots/narre/atmos           |ALL     | YMD   |  8days
+evs         | _VER_     |plots/mesoscale/headline    |ALL     | YMD   |  8days
 evs         | _VER_     |plots/nfcens/wave           |ALL     | YMD   |  8days
 evs         | _VER_     |plots/rtofs/headline        |ALL     | YMD   |  8days
 evs         | _VER_     |plots/rtofs/rtofs           |ALL     | YMD   |  8days
 evs         | _VER_     |plots/subseasonal/atmos     |ALL     | YMD   |  8days
 stofs       | _VER_     |stofs_2d_glo                |ALL     | YMD   |  6days
 stofs       | _VER_     |stofs_3d_atl                |ALL     | YMD   |  6days
+stofs       | _VER_     |stofs_3d_pac                |ALL     | YMD   |  6days
 etss        | _VER_     |etss                        |ALL     | YMD   |  6days
 fnmoc_wave  | _VER_     |fnmoc_wave                  |ALL     | YMD   |  3days
 navgem      | _VER_     |navgem                      |ALL     | YMD   |  3days
@@ -174,6 +169,7 @@ godas       | _VER_     |godas                       |ALL     | YMD   | 32days
 godas       | _VER_     |godas2                      |ALL     | YMD   | 32days
 godas       | _VER_     |godas_ext                   |ALL     | YMD   | 32days
 gpspw       | _VER_     |gpspw                       |ALL     | YMD   |  7days
+hgefs       | _VER_     |hgefs                       |ALL     | YMD   | 20days
 hiresw      | _VER_     |hiresw                      |ALL     | YMD   |  7days
 href        | _VER_     |href                        |ALL     | YMD   |  6days
 href        | _VER_     |nwges/href                  |ALL     | YMD   |  6days
@@ -187,13 +183,18 @@ hmon        | _VER_     |hmon                        |ALL     | YMD   |  7days
 hwrf        | _VER_     |hwrf                        |ALL     | YMD   |  7days
 hurmsg      | _VER_     |hurmsg                      |ALL     | YMD   |  5days
 hysplit     | _VER_     |canned_wfo                  |ALL     | YMD   |  8days
+hysplit     | _VER_     |ctbto                       |ALL     | YMD   |  8days
 hysplit     | _VER_     |dustcs                      |ALL     | YMD   |  8days
 hysplit     | _VER_     |hysplit                     |ALL     | YMD   |  9days
+hysplit     | _VER_     |rsmcout                     |ALL     | YMD   |  8days
+hysplit     | _VER_     |rsmcpub                     |ALL     | YMD   |  8days
+hysplit     | _VER_     |volctcm                     |ALL     | YMD   |  8days
 hysplit     | _VER_     |traj                        |ALL     | YMD   |  8days
+hysplit     | _VER_     |gdas                        |ALL     | YM    | 90days
 hysplit     | _VER_     |sdm                         |ALL     | SUBYMD|  9days
 hysplit     | _VER_     |sdm/wfo                     |ALL     | SUBYMD|  9days
 hysplit     | _VER_     |restrict                    |ALL     | FIXED |  9days
-ifi         | _VER_     |ifi                         |ALL     | YMD   |  5days
+dafs        | _VER_     |dafs                        |ALL     | YMD   |  5days
 cip         | _VER_     |cip                         |ALL     | YMD   |  5days
 jma         | _VER_     |jma                         |ALL     | YMD   |  7days
 lmp         | _VER_     |lmp                         |ALL     | YMD   |  6days
@@ -240,14 +241,13 @@ naefs       | _VER_     |naefs                       |ALL     | YMD   | 18days
 nam         | _VER_     |nam                         |ALL     | YMD   |  8days
 nam         | _VER_     |nwges/nam                   |ALL     | YMD   |  3days
 nam_mos     | _VER_     |nam_mos                     |ALL     | YMD   | 10days
-narre       | _VER_     |narre                       |ALL     | YMD   |  5days
-nesdis      | _VER_     |nesdis                      |ALL     | YMD   |  7days
 amsu_estimation | _VER_ | amsu_estimation            |ALL     | YMD   | 10days
 amsu_estimation | _VER_ | gfs                        |ALL     | YMD   | 10days
 nhcg        | _VER_     |nhcg                        |ALL     | YMD   | 10days
 nhcg        | _VER_     |guidance                    |ALL     | YMD   | 10days
 nhcg        | _VER_     |storm-data                  |ALL     | FIXED | 10days
 wsp         | _VER_     |wsp                         |ALL     | YMD   |  7days
+wtcm        | _VER_     |wtcm                        |ALL     | YMD   |  7days
 nldas       | _VER_     |nldas                       |ALL     | YMD   | 11days
 nosofs      | _VER_     |cbofs                       |ALL     | YMD   |  7days
 nosofs      | _VER_     |ciofs                       |ALL     | YMD   |  7days
@@ -329,6 +329,9 @@ obsproc     | _VER_     |nam                         |ALL     | YMD   |  7days
 obsproc     | _VER_     |rap                         |ALL     | YMD   |  7days
 obsproc     | _VER_     |rap_e                       |ALL     | YMD   |  7days
 obsproc     | _VER_     |rap_p                       |ALL     | YMD   |  7days
+obsproc     | _VER_     |rrfs                        |ALL     | YMD   |  7days
+obsproc     | _VER_     |rrfs_e                      |ALL     | YMD   |  7days
+obsproc     | _VER_     |rrfs_p                      |ALL     | YMD   |  7days
 obsproc     | _VER_     |rtma                        |ALL     | YMD   |  7days
 obsproc     | _VER_     |rtma_ru                     |ALL     | YMD   |  7days
 obsproc     | _VER_     |urma                        |ALL     | YMD   |  7days
@@ -337,6 +340,7 @@ obsproc     | _VER_     |sdm_rtdm/gfs/obcount_30day/gdas |ALL     | YMD   | 33da
 obsproc     | _VER_     |sdm_rtdm/gfs/obcount_30day/gfs  |ALL     | YMD   | 33days
 obsproc     | _VER_     |sdm_rtdm/nam/obcount_30day/nam  |ALL     | YMD   | 33days
 obsproc     | _VER_     |sdm_rtdm/rap/obcount_30day/rap  |ALL     | YMD   | 33days
+obsproc     | _VER_     |sdm_rtdm/rrfs/obcount_30day/rrfs|ALL     | YMD   | 33days
 obsproc     | _VER_     |sdm_rtdm/rtma/obcount_30day/rtma|ALL     | YMD   | 33days
 obsproc     | _VER_     |sdm_rtdm/urma/obcount_30day/urma|ALL     | YMD   | 33days
 seaice_drift| _VER_     |seaice_drift                |ALL     | YMD   |  7days
@@ -404,6 +408,7 @@ verf_precip | _VER_     |href_apcp                   |ALL     | YMD   |  8days
 verf_precip | _VER_     |precip                      |ALL     | YMD   | 14days
 verf_precip | _VER_     |vsdb                        |ALL     | FIXED | 40days
 wave_nfcens | _VER_     |nfcens                      |ALL     | YMD   | 11days
+wafs        | _VER_     |wafs                        |ALL     | YMD   |  7days
 wfs         | _VER_     |wdas                        |ALL     | YMD   |  3days
 wfs         | _VER_     |wfs                         |ALL     | YMD   |  3days
 wfs         | _VER_     |wrs                         |ALL     | YMD   |  3days

@@ -195,33 +195,36 @@ if [[ $cleanup_packages == YES && ${day,,} == monday ]]; then
 	if [[ $SENDCOM == YES && -d "$brspath" ]]; then
             if [[ ${envir} == prod ]]; then
                 rm -rf $packagepathtodelete
-         	echo "OLD PRODUCTION PACKAGE - $packagepathtodelete DELETED." >> $DATA/packagewarnings
+    		export err=$? ; err_chk "removing $packagepathtodelete failed"
+         	echo "OLD PRODUCTION PACKAGE - $packagepathtodelete DELETED." >> $DATA/packagedeletions
             elif [[ ${envir} == para ]]; then
                 echo "(${envir^^} TEST ONLY) $packagepathtodelete DELETED." >> $DATA/packagewarnings
             else
                 echo "(${envir^^} TEST ONLY) $packagepathtodelete DELETED." >> $DATA/packagewarnings
             fi
 	elif [[ ! -d "$brspath" && ${envir} == prod ]]; then
-            echo "NO BRS BACKUP FOUND FOR $packagepathtodelete. SKIP..." >> $DATA/packagedeletions
+            echo "BRS BACKUP NOT FOUND FOR $packagepathtodelete. ... skipping." >> $DATA/packagedeletions
 	elif [[ ! -d "$brspath" && ${envir} == para ]]; then
-            echo "NO BRS BACKUP FOUND FOR $packagepathtodelete. SKIP..." >> $DATA/packagewarnings
+            echo "BRS BACKUP NOT FOUND FOR $packagepathtodelete. ... skipping." ### para not in BRS >> $DATA/packagewarnings
         else
-            echo "WOULD HAVE DELETED $packagepathtodelete." >> $DATA/packagewarnings
+            echo "WOULD'VE BEEN DELETED $packagepathtodelete." >> $DATA/packagedeletions
         fi
     done
     if [[ $(grep -c . $DATA/packagedeletions) -gt 1 && ${envir} == prod ]]; then
-        mail.py -s "$envir cleanup: package warnings ($jobid)" $MAILTO < $DATA/packagedeletions
+        mail.py -s "$envir cleanup: package deletions ($jobid)" $MAILTO < $DATA/packagedeletions
     fi
     if [ $(grep -c . $DATA/packagewarnings) -gt 0 ]; then
     	set +x
         echo -ne "=================WARNINGS: PACKAGEROOT=$PACKAGEROOT envir=$envir PDY=$PDY PBS_JOBID=$PBS_JOBID: ==========================\n"
-        cat $DATA/packagewarnings | sort -r
+	rm $DATA/sortwarnings
+        cat $DATA/packagewarnings | sort -r|tee -a $DATA/sortwarnings
+        mail.py -s "package cleanup warnings ($jobid)" $MAILTO < $DATA/sortwarnings
         echo -ne "==========================================================================================================================\n"
 	set -x
     fi
 
     # Send deleted paths to ecFlow label
-    ecflow_client --label cleanup_packages "$(cat $DATA/packagedeletions)" ${ECF_NAME} --port=${ECF_PORT}
+    ecflow_client --port=${ECF_PORT} --label cleanup_packages "$(cat $DATA/packagedeletions)" 
 else
     echo -ne "\n==========================================================================================================================\n"
     echo "Skipping package cleanup.  Cleanup runs on Mondays and when \$cleanup_packages is set to YES."
