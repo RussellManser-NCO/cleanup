@@ -59,6 +59,7 @@ ens_tracker | _VER_     |aigefs                      |ALL     | YMD   |  6days
 ens_tracker | _VER_     |hgefs                       |ALL     | YMD   |  6days
 epoch       | _VER_     |epoch                       |ALL     | YMD   | 30days
 estofs      | _VER_     |estofs                      |ALL     | YMD   |  6days
+evs         | _VER_     |prep/aigefs/atmos           |ALL     | YMD   | 20days
 evs         | _VER_     |prep/aqm/atmos              |ALL     | YMD   | 11days
 evs         | _VER_     |prep/cam/atmos              |ALL     | YMD   | 11days
 evs         | _VER_     |prep/global_chem/atmos      |ALL     | YMD   | 20days
@@ -71,6 +72,10 @@ evs         | _VER_     |prep/mesoscale/atmos        |ALL     | YMD   | 11days
 evs         | _VER_     |prep/nfcens/wave            |ALL     | YMD   | 14days
 evs         | _VER_     |prep/rtofs/ocean            |ALL     | YMD   | 14days
 evs         | _VER_     |prep/subseasonal/atmos      |ALL     | YMD   | 39days
+evs         | _VER_     |stats/aigefs/aigefs         |ALL     | YMD   | 96days
+evs         | _VER_     |stats/aigefs/atmos          |ALL     | YMD   | 96days
+evs         | _VER_     |stats/aigefs/gefs           |ALL     | YMD   | 96days
+evs         | _VER_     |stats/aigefs/hgefs          |ALL     | YMD   | 96days
 evs         | _VER_     |stats/analyses/atmos        |ALL     | YMD   | 36days
 evs         | _VER_     |stats/analyses/rtma         |ALL     | YMD   | 36days
 evs         | _VER_     |stats/analyses/rtma_ru      |ALL     | YMD   | 36days
@@ -120,6 +125,7 @@ evs         | _VER_     |stats/subseasonal/cfs       |ALL     | YMD   | 96days
 evs         | _VER_     |stats/subseasonal/gefs      |ALL     | YMD   | 96days
 evs         | _VER_     |stats/wafs/atmos            |ALL     | YMD   | 96days
 evs         | _VER_     |stats/wafs/wafs             |ALL     | YMD   | 96days
+evs         | _VER_     |plots/aigefs/atmos          |ALL     | YMD   |  8days
 evs         | _VER_     |plots/analyses/atmos        |ALL     | YMD   |  8days
 evs         | _VER_     |plots/aqm/atmos             |ALL     | YMD   |  8days
 evs         | _VER_     |plots/aqm/headline          |ALL     | YMD   |  8days
